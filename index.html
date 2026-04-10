@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 50 Từ Vựng: EP39 - Từ vựng Thời tiết & Các loại Mưa</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f5f0f0; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #4a1515; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #800000;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #c0392b; 
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #000000; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #e0e6ed; 
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #34495e;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #c0392b; background: #fdf2f2; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e74c3c; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #c0392b; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 12px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 3px solid #3498db;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #2980b9;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.6em; 
+            color: #2980b9;
+            margin-left: 8px; 
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.2em; 
+            color: black; 
+            margin-top: 8px;
+        }
+
+        /* --- PHÂN TÍCH HÁN HÀN --- */
+        .han-viet-box {
+            display: block; 
+            background: #fdf2e9; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #f5cba7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #d35400; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 50 Từ vựng B2-C1<br> Chủ đề: Thời tiết, Các loại Mưa & Thành ngữ</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/50)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+// Dữ liệu 50 từ vựng lấy từ EP39 (Thời tiết, Mưa, Cảm xúc)
+const vocabList = [
+    { kr: "역대급", vn: "Chưa từng có, kỷ lục", detail: "Đạt mức độ cao nhất hoặc chưa từng thấy từ trước đến nay trong lịch sử.", ex_kr: "한국은 요즘 역대급 더위라는 이야기가 계속 나옵니다.", ex_vn: "Ở Hàn Quốc dạo này liên tục có những câu chuyện về đợt nắng nóng kỷ lục.", han: "<span>역</span> (Lịch: lịch sử) + <span>대</span> (Đại: thời đại) + <span>급</span> (Cấp: mức độ)." },
+    { kr: "열사병", vn: "Bệnh say nắng, sốc nhiệt", detail: "Tình trạng cơ thể bị ốm, phát sốt do tiếp xúc quá lâu với nhiệt도 cao.", ex_kr: "열 때문에 몸이 아플 때 열사병이 난다고 합니다.", ex_vn: "Khi cơ thể bị ốm do nhiệt độ, người ta gọi đó là bị say nắng.", han: "<span>열</span> (Nhiệt: nóng) + <span>사</span> (Xạ: chiếu vào) + <span>병</span> (Bệnh: ốm đau)." },
+    { kr: "풀가동", vn: "Hoạt động hết công suất", detail: "Bật, vận hành máy móc (như điều hòa) 100% công suất không ngừng nghỉ.", ex_kr: "도서관에서는 24시간 에어컨을 풀가동하기도 해요.", ex_vn: "Ở thư viện có khi người ta chạy điều hòa hết công suất suốt 24 giờ.", han: "🚀 <span>Full</span> (Anh: Đầy/Hết) + <span>가동</span> (Giá động: Vận hành)." },
+    { kr: "무탈하다", vn: "Bình an vô sự", detail: "Không có tai nạn, ốm đau hay bất kỳ sự cố xấu nào xảy ra.", ex_kr: "이번 여름도 무탈하게 잘 지내셨으면 좋겠습니다.", ex_vn: "Tôi mong các bạn sẽ trải qua mùa hè này một cách bình an vô sự.", han: "<span>무</span> (Vô: không có) + <span>탈</span> (Thuần Hàn: tai nạn/sự cố)." },
+    { kr: "장마전선", vn: "Dải hội tụ mùa mưa", detail: "Đường ranh giới thời tiết gây ra những đợt mưa dầm dề kéo dài (mùa mưa).", ex_kr: "한국은 장마전선이 북상해 버렸어요.", ex_vn: "Dải hội tụ mùa mưa ở Hàn Quốc đã di chuyển lên phía Bắc mất rồi.", han: "<span>장마</span> (Thuần Hàn: mùa mưa) + <span>전선</span> (Tiền tuyến: dải ranh giới)." },
+    { kr: "소나기", vn: "Mưa rào", detail: "Cơn mưa lớn trút xuống bất chợt rồi tạnh rất nhanh.", ex_kr: "소나기는 갑자기 확 내렸다가 금방 그쳐버리는 비예요.", ex_vn: "Mưa rào là loại mưa đổ ụp xuống bất ngờ rồi tạnh ngay.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "강렬하다", vn: "Mãnh liệt, dữ dội", detail: "Cảm giác, màu sắc hoặc trải nghiệm cực kỳ mạnh mẽ, sâu sắc.", ex_kr: "굉장히 강렬한 경험을 했을 때 소나기에 비유합니다.", ex_vn: "Khi có một trải nghiệm cực kỳ mãnh liệt, người ta thường ví nó với mưa rào.", han: "<span>강</span> (Cường: mạnh mẽ) + <span>렬</span> (Liệt: dữ dội)." },
+    { kr: "빗대다", vn: "Ví von, ám chỉ", detail: "Dùng một sự vật, hiện tượng khác để ngầm nói về một chuyện gì đó.", ex_kr: "강렬했던 짧은 사랑을 소나기에 적절하게 빗댔어요.", ex_vn: "Họ đã ví von mối tình ngắn ngủi nhưng mãnh liệt một cách rất phù hợp với cơn mưa rào.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "애틋하다", vn: "Da diết, xót xa", detail: "Tình cảm luyến tiếc, đau đáu, yêu thương nhưng lại có chút xót xa trong lòng.", ex_kr: "그 소설의 내용이 참 달달하면서도 애틋해요.", ex_vn: "Nội dung cuốn tiểu thuyết đó vừa ngọt ngào lại vừa da diết.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "풋풋하다", vn: "Trong sáng, tươi mới", detail: "Cảm giác ngây thơ, mới mẻ, mang sức sống của tuổi trẻ (như tình đầu).", ex_kr: "소녀와 소년이 처음으로 사랑을 하는 풋풋한 이야기입니다.", ex_vn: "Đó là một câu chuyện tình yêu đầu đời trong sáng của một thiếu nữ và một thiếu niên.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "내성적", vn: "Tính hướng nội", detail: "Tính cách khép kín, ít thể hiện cảm xúc ra bên ngoài.", ex_kr: "그 남자아이는 굉장히 내성적이고 소극적이었어요.", ex_vn: "Cậu bé đó có tính cách vô cùng hướng nội và thụ động.", han: "<span>내</span> (Nội: bên trong) + <span>성</span> (Tính: bản tính) + <span>적</span> (Đích)." },
+    { kr: "소극적", vn: "Tính tiêu cực, thụ động", detail: "Không chủ động, hay rụt rè, không dám đưa ra quyết định.", ex_kr: "관심이 갔지만 소극적이라서 말을 못 걸었죠.", ex_vn: "Tuy có quan tâm nhưng vì rụt rè nên cậu ấy đã không dám bắt chuyện.", han: "<span>소</span> (Tiêu: tiêu tan/nhỏ) + <span>극</span> (Cực: tột độ) + <span>적</span> (Đích)." },
+    { kr: "까무잡잡하다", vn: "Ngăm đen, rám nắng", detail: "Màu da hơi tối, sạm đen do phơi nắng (thường thấy ở người lao động ngoài trời).", ex_kr: "시골 아이들이라 햇빛을 많이 받아 까무잡잡해요.", ex_vn: "Vì là trẻ con nông thôn, phơi nắng nhiều nên da ngăm đen.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "눈에 띄다", vn: "Nổi bật, đập vào mắt", detail: "Dễ dàng thu hút sự chú ý vì có đặc điểm khác biệt, vượt trội.", ex_kr: "서울에서 이사 온 여자아이가 너무 눈에 띄었어요.", ex_vn: "Cô bé chuyển đến từ Seoul trông quá đỗi nổi bật.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "들이대다", vn: "Sấn sổ, tiếp cận bạo dạn", detail: "Tiến lại gần ai đó một cách vồ vập, bạo dạn (thường dùng trong tán tỉnh).", ex_kr: "여자가 너무 들이대면 좀 부담스럽잖아요.", ex_vn: "Con gái mà tấn công sấn sổ quá thì cũng hơi áp lực mà.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "알짱거리다", vn: "Lượn lờ, quanh quẩn", detail: "Lảng vảng xung quanh tầm mắt của ai đó để gây sự chú ý.", ex_kr: "여자아이가 바로 다가가지 않고 옆에서 알짱거립니다.", ex_vn: "Cô bé không tiến lại gần ngay mà cứ lượn lờ xung quanh.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "개울", vn: "Con suối nhỏ", detail: "Dòng nước chảy nhỏ hơn sông, người có thể dễ dàng bước qua.", ex_kr: "강보다 얕고 작아서 발을 디뎌 건널 수 있는 곳이 개울입니다.", ex_vn: "Nơi nông và nhỏ hơn sông, có thể bước chân qua được gọi là con suối.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "징검다리", vn: "Cầu đá bước", detail: "Những hòn đá xếp cách quãng dưới suối để mọi người giẫm lên bước qua.", ex_kr: "개울에 있는 징검다리를 건너야 했어요.", ex_vn: "Họ phải đi qua cây cầu đá bắc ngang con suối.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "은밀하다", vn: "Kín đáo, bí mật", detail: "Làm một việc gì đó giấu giếm, không để lộ ra cho người ngoài biết.", ex_kr: "여자아이가 은밀하게 남자아이에게 대시를 합니다.", ex_vn: "Cô bé đã âm thầm, kín đáo tán tỉnh cậu bé.", han: "<span>은</span> (Ẩn: giấu giếm) + <span>밀</span> (Mật: bí mật)." },
+    { kr: "대시하다", vn: "Tán tỉnh, theo đuổi (Dash)", detail: "Chủ động bày tỏ tình cảm hoặc tiếp cận người mình thích.", ex_kr: "여자아이가 은밀하게 대시를 했어요.", ex_vn: "Cô bé đã kín đáo chủ động theo đuổi cậu ấy.", han: "💘 <span>Từ ngoại lai (Dash).</span>" },
+    { kr: "수풀", vn: "Bụi rậm, bụi cỏ", detail: "Cây cỏ mọc thành bụi dày đặc.", ex_kr: "비가 와서 수풀 사이로 몸을 숨겼어요.", ex_vn: "Vì trời mưa nên họ đã nấp vào giữa bụi rậm.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "흙탕물", vn: "Nước bùn, nước đục", detail: "Nước bẩn bị pha lẫn với đất bùn.", ex_kr: "예쁜 스웨터에 흙탕물이 묻게 됩니다.", ex_vn: "Chiếc áo len xinh đẹp bị dính nước bùn.", han: "<span>흙</span> (Thuần Hàn: đất) + <span>탕</span> (Thang: nước/canh) + <span>물</span> (Nước)." },
+    { kr: "핼쑥하다", vn: "Hốc hác, xanh xao", detail: "Khuôn mặt gầy gò, mệt mỏi do ốm đau hoặc kiệt sức.", ex_kr: "얼마나 아팠는지 볼이 쏙 들어가고 핼쑥해져 있었어요.", ex_vn: "Không biết ốm nhom thế nào mà hai má hóp lại và trông cực kỳ hốc hác.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "폐백", vn: "Lễ lại mặt, lễ dâng trà", detail: "Nghi lễ truyền thống trong đám cưới Hàn Quốc khi cô dâu chào hỏi gia đình nhà chồng.", ex_kr: "한국 전통 결혼식에서 폐백을 할 때 대추를 씁니다.", ex_vn: "Trong lễ cưới truyền thống của Hàn Quốc, người ta dùng táo tàu khi làm lễ Pyebaek.", han: "<span>폐</span> (Tệ: lụa/lễ vật) + <span>백</span> (Bạch: lụa)." },
+    { kr: "만지작거리다", vn: "Sờ soạng, mân mê", detail: "Hành động cầm một vật trên tay và xoa, vuốt, nghịch ngợm liên tục.", ex_kr: "호두를 만지작거리다가 잠에 빠져듭니다.", ex_vn: "Cậu bé cứ mân mê quả óc chó rồi chìm vào giấc ngủ.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "스르르", vn: "Từ từ, chầm chậm", detail: "Từ tượng thanh/tượng hình miêu tả hành động chìm vào giấc ngủ một cách êm ái.", ex_kr: "잠에 스르르 빠져듭니다.", ex_vn: "Cậu bé chầm chậm chìm vào giấc ngủ.", han: "🌱 <span>Từ thuần Hàn (Tượng thanh/tượng hình).</span>" },
+    { kr: "두런두런", vn: "Thì thầm, rầm rì", detail: "Âm thanh nói chuyện nhỏ tiếng, trầm ấm giữa hai người.", ex_kr: "밖에서 부모님이 두런두런 말소리를 냈어요.", ex_vn: "Bên ngoài có tiếng bố mẹ nói chuyện rầm rì.", han: "🌱 <span>Từ thuần Hàn (Tượng thanh).</span>" },
+    { kr: "펑펑", vn: "Nức nở, tuôn trào", detail: "Hình ảnh nước mắt rơi rất nhiều, khóc nức nở không kìm nén được.", ex_kr: "이불 속에 몸을 숨기고 펑펑 웁니다.", ex_vn: "Cậu bé giấu mình trong chăn và khóc nức nở.", han: "🌱 <span>Từ thuần Hàn (Tượng thanh/tượng hình).</span>" },
+    { kr: "순수하다", vn: "Thuần khiết, trong sáng", detail: "Không có tư lợi, không bị vấy bẩn, ngây thơ.", ex_kr: "어린 아이들의 사랑이다 보니 순수하고 풋풋합니다.", ex_vn: "Vì là tình yêu của những đứa trẻ nên nó vô cùng trong sáng và thuần khiết.", han: "<span>순</span> (Thuần: nguyên chất) + <span>수</span> (Tú: đẹp/sạch)." },
+    { kr: "여우비", vn: "Mưa bóng mây", detail: "Cơn mưa chợt trút xuống khi trời vẫn đang nắng chói chang.", ex_kr: "맑은 날에 갑자기 내리는 비를 여우비라고 합니다.", ex_vn: "Cơn mưa đột ngột rơi xuống vào một ngày trời quang đãng được gọi là mưa bóng mây.", han: "<span>여우</span> (Thuần Hàn: con cáo) + <span>비</span> (Mưa) ➔ Mưa cáo." },
+    { kr: "마른하늘", vn: "Trời quang mây tạnh", detail: "Bầu trời không một gợn mây, rất trong và khô ráo.", ex_kr: "마른하늘에서 비가 갑자기 쏟아질 때가 있어요.", ex_vn: "Có những lúc mưa đột ngột trút xuống từ giữa trời quang mây tạnh.", han: "<span>마른</span> (Thuần Hàn: khô) + <span>하늘</span> (Bầu trời)." },
+    { kr: "날벼락", vn: "Sét đánh ngang tai, tai họa bất ngờ", detail: "Chỉ một tai họa, chuyện tồi tệ xảy ra vô cùng đột ngột không ai ngờ tới.", ex_kr: "갑자기 안 좋은 일이 생겼을 때 마른하늘에 날벼락이라고 합니다.", ex_vn: "Khi có chuyện không hay đột ngột xảy ra, người ta gọi đó là sét đánh ngang tai.", han: "<span>날</span> (Thuần Hàn: tươi/sống) + <span>벼락</span> (Sấm sét)." },
+    { kr: "야망", vn: "Dã vọng, tham vọng", detail: "Mong ước, khát khao to lớn muốn vươn lên vị trí quyền lực.", ex_kr: "옛날에 굉장히 야망이 있었던 여우가 있었어요.", ex_vn: "Ngày xưa có một con cáo vô cùng tham vọng.", han: "<span>야</span> (Dã: đồng nội/hoang dã) + <span>망</span> (Vọng: mong đợi)." },
+    { kr: "짝사랑", vn: "Yêu đơn phương", detail: "Tình cảm xuất phát từ một phía, không được đáp lại.", ex_kr: "구름이 이 여우를 오랫동안 짝사랑을 했대요.", ex_vn: "Nghe nói đám mây đã yêu đơn phương con cáo từ rất lâu.", han: "<span>짝</span> (Thuần Hàn: một phía/một cặp) + <span>사랑</span> (Tình yêu)." },
+    { kr: "불행", vn: "Bất hạnh, chuyện xui xẻo", detail: "Sự không may mắn, chuyện đau buồn, tồi tệ.", ex_kr: "갑작스럽게 무슨 불행이 닥쳤을 때 이런 말을 해요.", ex_vn: "Họ thường nói câu này khi có chuyện bất hạnh đột ngột ập tới.", han: "<span>불</span> (Bất: không) + <span>행</span> (Hạnh: may mắn)." },
+    { kr: "닥치다", vn: "Ập đến, kéo đến", detail: "Tai họa, khó khăn hoặc thời hạn đột ngột tiến sát ngay trước mắt.", ex_kr: "예상하지도 못한 큰 불행이 닥쳤을 때 씁니다.", ex_vn: "Câu này được dùng khi một bất hạnh lớn không lường trước ập tới.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "쩔쩔매다", vn: "Lúng túng, chật vật", detail: "Không biết phải làm sao, bối rối đến mức toát mồ hôi hột.", ex_kr: "제가 세탁기 앞에서 쩔쩔매는 걸 보고 남편이 당황했어요.", ex_vn: "Nhìn thấy tôi đang lúng túng trước cái máy giặt, chồng tôi đã rất bối rối.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "다채롭다", vn: "Đa sắc màu, phong phú", detail: "Có nhiều hình vẻ, sắc thái, màu sắc hoặc cảm xúc khác nhau.", ex_kr: "이런 표현을 알면 내 마음을 더욱 다채롭게 표현할 수 있어요.", ex_vn: "Biết những biểu hiện này thì có thể diễn đạt cõi lòng mình một cách phong phú hơn.", han: "<span>다</span> (Đa: nhiều) + <span>채</span> (Thái: sắc màu) + <span>롭다</span>." },
+    { kr: "일컫다", vn: "Gọi là, xưng tụng", detail: "Chỉ định một cái tên, danh xưng cho một sự vật, sự việc nào đó.", ex_kr: "아주 조금씩 내리는 비들을 일컫는 말도 있습니다.", ex_vn: "Cũng có những từ dùng để gọi những cơn mưa rơi rả rích rất nhỏ.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "어감", vn: "Cảm giác ngôn ngữ, sắc thái từ", detail: "Cảm giác tinh tế về âm điệu và ý nghĩa mà một từ vựng mang lại.", ex_kr: "이슬비와 가랑비는 참 어감이 예쁘지 않나요?", ex_vn: "Hai từ Isulbi (mưa bụi) và Garangbi (mưa lất phất) có sắc thái từ rất đẹp phải không?", han: "<span>어</span> (Ngữ: ngôn từ) + <span>감</span> (Cảm: cảm nhận)." },
+    { kr: "이슬비", vn: "Mưa bụi, mưa phùn", detail: "Loại mưa rất nhỏ, rơi lơ lửng như những hạt sương trong không khí.", ex_kr: "이슬비는 안개같이 조그맣게 내리는 비예요.", ex_vn: "Mưa bụi là loại mưa rơi rất nhỏ giống như sương mù.", han: "<span>이슬</span> (Thuần Hàn: sương) + <span>비</span> (Mưa)." },
+    { kr: "가랑비", vn: "Mưa lất phất", detail: "Mưa to hơn mưa bụi một chút nhưng hạt vẫn rất mảnh và nhỏ.", ex_kr: "가랑비에 옷 젖는 줄 모른다는 속담이 있어요.", ex_vn: "Có câu tục ngữ là 'Mưa dầm thấm lâu' (Mưa lất phất không biết ướt áo).", han: "<span>가랑</span> (Thuần Hàn: lấm tấm) + <span>비</span> (Mưa)." },
+    { kr: "폭삭", vn: "Hoàn toàn, sụp đổ, ướt sũng", detail: "Từ nhấn mạnh trạng thái bị ướt sũng toàn bộ hoặc bị sụp đổ hoàn toàn.", ex_kr: "가랑비는 아무리 맞아도 폭삭 젖지는 않아요.", ex_vn: "Mưa lất phất thì có tắm mưa thế nào cũng không bị ướt sũng toàn thân đâu.", han: "🌱 <span>Từ thuần Hàn (Tượng thanh/tượng hình).</span>" },
+    { kr: "사소하다", vn: "Nhỏ nhặt, vụn vặt", detail: "Việc nhỏ, không đáng kể, không quá quan trọng.", ex_kr: "아주 사소한 것이 쌓여서 큰 결과를 만듭니다.", ex_vn: "Những điều vô cùng nhỏ nhặt tích tụ lại sẽ tạo nên kết quả lớn.", han: "<span>사</span> (Ta: vụn vặt) + <span>소</span> (Thiểu: ít)." },
+    { kr: "가뭄", vn: "Hạn hán", detail: "Hiện tượng thời tiết thiếu mưa trầm trọng, làm đất đai khô cằn.", ex_kr: "한참동안 비가 안 내리면 땅이 마르는데 이걸 가뭄이라고 합니다.", ex_vn: "Mưa không rơi trong một thời gian dài làm đất nứt nẻ, người ta gọi đó là hạn hán.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "간절하다", vn: "Khẩn thiết, tha thiết", detail: "Khao khát, mong mỏi một điều gì đó từ tận đáy lòng.", ex_kr: "가뭄이 들 때는 비가 정말 간절해져요.", ex_vn: "Khi hạn hán, người ta khao khát những cơn mưa một cách vô cùng khẩn thiết.", han: "<span>간</span> (Khẩn: chân thành) + <span>절</span> (Thiết: cắt/cấp bách)." },
+    { kr: "단비", vn: "Mưa rào đúng lúc hạn, mưa ngọt", detail: "Cơn mưa trút xuống giải hạn, hoặc ẩn dụ cho một sự giúp đỡ/tin tức tốt lành đến đúng lúc đang khốn khó.", ex_kr: "합격 소식이 참 단비 같았어요.", ex_vn: "Tin tức thi đỗ giống như một cơn mưa ngọt ngào giải hạn vậy.", han: "<span>단</span> (Thuần Hàn: ngọt) + <span>비</span> (Mưa) ➔ Mưa ngọt." },
+    { kr: "궂은비", vn: "Mưa dầm dề, mưa u ám", detail: "Cơn mưa kéo dài gây cảm giác ẩm ướt, khó chịu và u ám.", ex_kr: "오랫동안 와서 짜증나는 비를 궂은비라고 부릅니다.", ex_vn: "Cơn mưa rơi rả rích mãi gây bực mình được gọi là mưa dầm.", han: "<span>궂은</span> (Thuần Hàn: xấu/tệ) + <span>비</span> (Mưa)." },
+    { kr: "험상궂다", vn: "Hung tợn, dữ dằn", detail: "Khuôn mặt, ánh mắt hoặc tướng mạo có vẻ bạo lực, đáng sợ.", ex_kr: "그 아저씨는 험상궂은 표정으로 나에게 쏘아붙였다.", ex_vn: "Ông chú đó đã mắng nhiếc tôi với một nét mặt hung tợn.", han: "<span>험상</span> (Hiểm tướng: tướng mạo dữ) + <span>궂다</span> (Tệ/Xấu)." },
+    { kr: "심술궂다", vn: "Xấu tính, hằn học", detail: "Tính cách hay bắt nạt, cố tình làm khó hoặc gây khó chịu cho người khác.", ex_kr: "작은 일에 고집 부리고 남에게 심술부리는 사람을 심술궂다고 해요.", ex_vn: "Kẻ hay cố chấp chuyện nhỏ nhặt và bắt nạt người khác được gọi là kẻ xấu tính.", han: "<span>심술</span> (Tâm thuật: tâm địa) + <span>궂다</span> (Tệ/Xấu)." }
+];
+
+// Trộn mảng 50 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 50</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ:</strong> <span class="kr-ex">${q.ex_kr}</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/50)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
